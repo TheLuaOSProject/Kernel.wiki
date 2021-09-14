@@ -6,7 +6,7 @@ For this project, I will be studying the process of making an Operating System. 
 
 ## Aspects to focus on
 
- I will be focusing on kernel development, and integration with a scripting language. Furthermore I will be studying how core computer components (CPU, RAM, GPU, Disk) all function with a kernel, and writing code in C and (unfortunately)assembly that will utilise these components. 
+ I will be focusing on kernel development, and integration with a scripting language. Furthermore I will be studying how core computer components (CPU, RAM, GPU, Disk) all function with a kernel, and writing code in C and (unfortunately) assembly that will utilise these components. 
 
 ## Resources
 
@@ -14,7 +14,7 @@ See [Research](./Research.md) for resources.
 
 ## Creation
 
-I am going to be creating LuaOS, an operating system that focuses around the Lua scripting language. It will feature a microkernel design written in C, in which most of the components will be written in Lua, in an easy to install and modular system. 
+I am going to be creating LuaOS, an operating system that focuses around the Lua scripting language. It will feature a [microkernel](https://wiki.osdev.org/Microkernel) design written in C, in which most of the components will be written in Lua, in an easy to install and modular system. 
 
 ## Time constraints
 
