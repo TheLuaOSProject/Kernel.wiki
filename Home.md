@@ -2,6 +2,8 @@
 
 Welcome to the LuaOS wiki!
 
+Check out [Proposal for Study](./Proposal_for_Study.md) for a general manifesto.
+
 This wiki contains documentation about the LuaOS kernel, as well as research, purpose and discussion of the project, in line with the Science 10E fair guidelines
 
 ## Introduction
@@ -46,6 +48,4 @@ Lua is perfect for this project, being easy to implement, fast, and well support
 
 ### Why Limine?
 
-For this project I had originally planned to program my own bootloader which I did successfully complete, which let me set the CPU from 16 bit "*Real Mode*" into 32 bit "*Protected Mode*". This let me use up to 4gb of memory, rather than the 32 bytes which was only allowed for booting the machine. My bootloader was poorly documented, with little comments, and very unmaintainable, as it was written in x86 Assembly (intel syntax > AT&T don't @ me). I had also wanted for this operating system to be in native 64 bits, as that is, and should be, the golden standard for any software these days. Alas, after going mentally insane after my assembler reported an error where there was literally no instructions, I decided to use a 3rd party bootloader. That is when I discovered **Stivale2/Limine**. **Stivale2** is the standard, the protocols to implement a proper 64 bit, stable bootloader, whilst **Limine** is the implementation of the standard. Limine provides many utilities such as console printing,
-
-TODO: Add more shit. 
+For this project I had originally planned to program my own bootloader which I did successfully complete, which let me set the CPU from 16 bit "*Real Mode*" into 32 bit "*Protected Mode*". This let me use up to 4gb of memory, rather than the 32 bytes which was only allowed for booting the machine. My bootloader was poorly documented, with little comments, and very unmaintainable, as it was written in x86 Assembly (Intel > AT&T syntax don't @ me). I had also wanted for this operating system to be in native 64 bits, as that is, and should be, the golden standard for any software these days. Alas, after going mentally insane after my assembler reported an error where there was literally no instructions, I decided to use a 3rd party bootloader. That is when I discovered **Stivale2/Limine**. **Stivale2** is the standard, the protocols to implement a proper 64 bit, stable bootloader, whilst **Limine** is the implementation of the standard. Limine provides many utilities such as console printing, keyboard and other peripherals management, memory mapping, and much others. Not having to write all of this myself cuts my development time (and increases my sanity) by half.
