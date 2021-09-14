@@ -1,4 +1,4 @@
-# Proposal for Study
+#
 
 ## Study Focus
 

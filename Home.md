@@ -1,6 +1,4 @@
-# Wiki and Notes
-
-Welcome to the LuaOS wiki!
+# Welcome to the LuaOS wiki!
 
 Check out [Proposal for Study](./Proposal%20for%20Study.md) for a general manifesto.
 

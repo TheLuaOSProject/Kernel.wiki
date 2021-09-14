@@ -1,4 +1,4 @@
-# Research
+#
 
 LuaOS is a combination of research from various sources. From the famous OSDev wiki to the Intel 64 manuals, I scanned through most of them.
 
