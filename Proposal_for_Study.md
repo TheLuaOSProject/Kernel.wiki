@@ -8,7 +8,7 @@ For this project, I will be studying the process of making an Operating System. 
 
  I will be focusing on kernel development, and integration with a scripting language. Furthermore I will be studying how core computer components (CPU, RAM, GPU, Disk) all function with a kernel, and writing code in C and (unfortunately)assembly that will utilise these components. 
 
- ## Resources
+## Resources
 
 See [Research](./Research.md) for resources.
 
