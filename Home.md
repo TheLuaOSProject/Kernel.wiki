@@ -2,7 +2,7 @@
 
 Welcome to the LuaOS wiki!
 
-Check out [Proposal for Study](./Proposal_for_Study.md) for a general manifesto.
+Check out [Proposal for Study](./Proposal for Study.md) for a general manifesto.
 
 This wiki contains documentation about the LuaOS kernel, as well as research, purpose and discussion of the project, in line with the Science 10E fair guidelines
 
