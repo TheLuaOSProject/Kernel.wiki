@@ -8,6 +8,8 @@ LuaOS is a combination of research from various sources. From the famous OSDev w
 
 [Intel 64 and IA-32 Architectures Software Developer Manual (Combined volumes)](https://software.intel.com/content/www/us/en/develop/articles/intel-sdm.html#combined)
 
+[Stivale2 Reference](https://github.com/stivale/stivale/blob/master/STIVALE2.md)
+
 ------
 
 ## Minor sources
