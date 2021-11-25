@@ -8,15 +8,41 @@ My hypothesis was that if the act of creating low level parts of the kernel (dev
 
 ### Materials
 
-- To create the operating system I used MacOS and a MacBook, as the Unix-based operating system makes it really easy for me to program.
-
-- The operating system used the [limine](https://github.com/limine-bootloader/limine-barebones) bootloader, which is an implementation of the [stivale2](https://github.com/stivale/stivale) bootloader standard. This makes it very easy for me to use essential parts of the hardware, without having to mess around with very hard to write and tedious x86 Assembly code
-
-- I chose [xmake](https://xmake.io/) as the build system for the project, based on the fact it allowed for me to configure the build process by writing Lua code, which was necessary for building the operating system.
-
-- I cross compiled (compiled for myself) versionhttps://www.qemu.org/U](https://www.qemu.org/), which provides many utilities and great debugging support which aided me greatly
+- Computer running MacOS or Linux
+- Git
+- XMake
+- Xorriso
+- Lua >= 5.3 
+- LuaRocks
+- RapidJSON rock
+- The GNU Compiler Collection (Version >= 9)
+- GNU Binutils (Version >= 9)
 
 ## Procedure
+
+First, make sure you have all of the materials installed, and clone the repository.
+
+```sh
+git clone https://www.github.com/Frityet/LuaOS.git
+```
+
+Now, run to enable cross compilation mode
+
+```sh
+xmake f -p cross
+```
+
+Now that we have our build system setup, we must get out cross compiler working. I recommend [this tutorial](https://wiki.osdev.org/GCC_Cross-Compiler).
+
+After that is setup, try running
+
+```sh
+lua build.lua run
+```
+
+And watch QEMU start a new VM instance of LuaOS!
+
+## Results
 
 For creating LuaOS, I must first be able to get code I write to be recognised by the BIOS (piece of software which runs when your computer starts up, that initialises all the devices in your computer and loads the operating system). Previously, I had actually written my own bootloader (piece of code put onto a specific part of the "boot drive" of the computer that tells the computer where the operating system is and does initialisation and loading), but it was poorly documented and quite unstable, which are 2 very big issues when working with x86 Assembly code. I asked other operating system developers on an alternative, and was pointed towards Limine. With the bootloader in place, I need to now start writing the kernel, which is the core of the operating system. The kernel has complete control over everything the operating system, and is the most critical part of the operating system as all programs, apps, scripts all interact with the kernel in some way (figure 1.0). The kernel facilitates interactions between every part of your system.
 
@@ -101,7 +127,7 @@ IN_PORT:
 
 GLOBAL OUT_PORT
 OUT_PORT:
-    OUT     DX, AL
+    OUT     DX, AL2
     RET
 ```
 

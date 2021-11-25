@@ -6,36 +6,38 @@ This wiki contains documentation about the LuaOS kernel, as well as research, pu
 
 ## Introduction
 
-LuaOS is an idea I had on a whim one day. What if an operating system could be (partially) programmed in a higher level scripting language, with tedious parts abstracted away by the lower level part of the OS? And with that, LuaOS was born. 
+LuaOS is an idea I had on a whim one day. What if an operating system could be (partially) programmed in a higher level scripting language, with tedious parts abstracted away by the lower level part of the OS? And with that, LuaOS was born.
 
 ### Why Lua?
 
 I chose Lua as the language of choice for this OS because of it's immense qualities over the competition of scripting languages. Embedding Lua into any project is extremely simple, requiring < 10 lines of C code.
 
 ```cpp
-#include <stdio.h>
-#include <lua.h>
-
-int main()
-{
-    //Create a new Lua state and let it access standard libraries
-    lua_state *lua = luaL_newstate();
-    lua_openlibs(lua);
-
-    //Load some code into the lua interpreter
-    if (luaL_loadstring(lua, "print('Hello, World!')") == LUA_OK) {
+ #include <stdio.h>
+ #include <lua.h>
+ #include <lualib.h>
+ #include <lauxlib.h>
+ 
+ int main()
+ {
+    /* Create VM state */
+    lua_State *lua = luaL_newstate();
+    if (!lua) return 1;
+    luaL_openlibs(lua); /* Open standard libraries */
+    char *script = "print(\"Hello, world!\");";
+    //Through loading and then execution
+    if(luaL_loadstring(lua, script) == LUA_OK)
+    {
         //Call the code, and if it was ok, push the code off of the stack
         if (lua_pcall(lua, 0, 0, 0) == LUA_OK) {
             lua_pop(lua, lua_gettop(lua));
         }
     }
-
-    //Cleanup
+    //or through direct
+    luaL_dostring(lua, script);
     lua_close(lua);
-
     return 0;
-}
-
+ }
 ```
 
 Furthermore, it is very simple for adding special objects and data structures to the Lua state, which makes it very easy too add extra APIs and integration with your program.
@@ -51,5 +53,7 @@ For this project I had originally planned to program my own bootloader which I d
 ### The Main Idea
 
 The main point of LuaOS is for the development of low level parts of the kernel and operating system to be simple and easy. The tedious parts of accessing the low level APIs that are provided by the kernel are abstracted away into a simple and efficient interface for Lua scripts. Instead of having to deal with interrupts, memory management and pointers, you will have an easy to use and very understandable script which will aim to do the equivalent.
+
+[!diagram](./LuaOS%20Diagram.png)
 
 This project was inspired by CraftOS for ComputerCraft.
