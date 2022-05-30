@@ -54,6 +54,6 @@ For this project I had originally planned to program my own bootloader which I d
 
 The main point of LuaOS is for the development of low level parts of the kernel and operating system to be simple and easy. The tedious parts of accessing the low level APIs that are provided by the kernel are abstracted away into a simple and efficient interface for Lua scripts. Instead of having to deal with interrupts, memory management and pointers, you will have an easy to use and very understandable script which will aim to do the equivalent.
 
-[!diagram](./LuaOS%20Diagram.png)
+![diagram](./LuaOS%20Diagram.png)
 
 This project was inspired by CraftOS for ComputerCraft.
